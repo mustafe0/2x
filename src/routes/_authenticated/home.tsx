@@ -38,7 +38,7 @@ function HomePage() {
 
   useEffect(() => {
     if (!user) return;
-    void recordLocation({ data: {} } as never).catch(() => {});
+    void recordLocation().catch(() => {});
   }, [user]);
 
   const { data, isLoading } = useQuery({
