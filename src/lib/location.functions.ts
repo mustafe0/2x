@@ -32,7 +32,7 @@ async function lookup(ip: string): Promise<Geo | null> {
       headers: { accept: "application/json" },
     });
     if (!res.ok) return null;
-    const j = (await res.json()) as Record<string, any>;
+    const j = (await res.json()) as any;
     if (j.success === false) return null;
     return {
       ip,
