@@ -61,7 +61,7 @@ export async function uploadMedia(
   const ext = kind === "image" ? "jpg" : (file.name.split(".").pop() ?? "bin").toLowerCase();
   const path = `${userId}/${crypto.randomUUID()}.${ext}`;
   const { error } = await supabase.storage.from(bucket).upload(path, body, {
-    contentType: kind === "image" ? "image/jpeg" : file.type || undefined,
+    contentType: kind === "image" ? "image/jpeg" : file.type || "application/octet-stream",
     upsert: false,
   });
   if (error) throw error;

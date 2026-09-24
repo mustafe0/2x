@@ -130,7 +130,7 @@ function Thread() {
         () => void loadMessages(),
       )
       .on("broadcast", { event: "typing" }, (payload) => {
-        if ((payload.payload as { userId?: string })?.userId === user.id) return;
+        if ((payload["payload"] as { userId?: string })?.userId === user.id) return;
         setOtherTyping(true);
         window.setTimeout(() => setOtherTyping(false), 2500);
       })
