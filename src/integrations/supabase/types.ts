@@ -823,6 +823,7 @@ export type Database = {
         Returns: boolean
       }
       is_staff: { Args: { _user_id: string }; Returns: boolean }
+      start_conversation: { Args: { _other: string }; Returns: string }
     }
     Enums: {
       account_status: "active" | "suspended" | "banned" | "deleted"

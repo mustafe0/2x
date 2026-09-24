@@ -20,7 +20,12 @@ export function locationLabel(p: {
   region?: string | null;
   country?: string | null;
 }) {
-  return [p.city, p.region, p.country].filter(Boolean).slice(0, 2).join(", ") || "Location hidden";
+  const parts: string[] = [];
+  for (const v of [p.city, p.region, p.country]) {
+    const t = v?.trim();
+    if (t && !parts.some((x) => x.toLowerCase() === t.toLowerCase())) parts.push(t);
+  }
+  return parts[0] ?? "Location unknown";
 }
 
 export function initials(name: string | null | undefined) {
