@@ -36,6 +36,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     ]);
     setProfile((prof as Profile) ?? null);
     setRoles((roleRows ?? []).map((r) => r.role as string));
+    if (typeof window !== "undefined" && !sessionStorage.getItem("tayto-loc")) {
+      sessionStorage.setItem("tayto-loc", "1");
+      void import("@/lib/location.functions")
+        .then(({ recordLocation }) => recordLocation())
+        .then((loc) => {
+          if (loc?.city) setProfile((p) => (p ? { ...p, city: loc.city, region: loc.region, country: loc.country } : p));
+        })
+        .catch(() => sessionStorage.removeItem("tayto-loc"));
+    }
   }, []);
 
   useEffect(() => {

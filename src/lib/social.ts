@@ -24,37 +24,10 @@ export async function likeProfile(me: string, target: string, isPass = false) {
 }
 
 /** Finds an existing 1:1 conversation with the other user, or creates one. */
-export async function openConversation(me: string, other: string) {
-  const { data: mine } = await supabase
-    .from("conversation_members")
-    .select("conversation_id")
-    .eq("user_id", me);
-  const ids = (mine ?? []).map((m) => m.conversation_id);
-
-  if (ids.length) {
-    const { data: shared } = await supabase
-      .from("conversation_members")
-      .select("conversation_id")
-      .eq("user_id", other)
-      .in("conversation_id", ids);
-    const existing = shared?.[0]?.conversation_id;
-    if (existing) return existing;
-  }
-
-  const { data: convo, error } = await supabase
-    .from("conversations")
-    .insert({ is_support: false })
-    .select("id")
-    .single();
+export async function openConversation(_me: string, other: string) {
+  const { data, error } = await (supabase.rpc as any)("start_conversation", { _other: other });
   if (error) throw error;
-
-  const { error: memberError } = await supabase.from("conversation_members").insert([
-    { conversation_id: convo.id, user_id: me },
-    { conversation_id: convo.id, user_id: other },
-  ]);
-  if (memberError) throw memberError;
-
-  return convo.id;
+  return data as string;
 }
 
 export async function reportTarget(input: {
