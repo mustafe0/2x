@@ -1,6 +1,7 @@
 import { createContext, useContext, useCallback, useEffect, useMemo, useState } from "react";
 import type { Session, User } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
+import { recordLocation } from "@/lib/location.functions";
 import type { Tables } from "@/integrations/supabase/types";
 
 export type Profile = Tables<"profiles">;
@@ -38,8 +39,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setRoles((roleRows ?? []).map((r) => r.role as string));
     if (typeof window !== "undefined" && !sessionStorage.getItem("tayto-loc")) {
       sessionStorage.setItem("tayto-loc", "1");
-      void import("@/lib/location.functions")
-        .then(({ recordLocation }) => recordLocation())
+      void recordLocation()
         .then((loc) => {
           if (loc?.city) setProfile((p) => (p ? { ...p, city: loc.city, region: loc.region, country: loc.country } : p));
         })
