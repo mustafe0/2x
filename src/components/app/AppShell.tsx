@@ -29,6 +29,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     return <AccountBlocked status={profile.status} reason={profile.suspension_reason} />;
   }
 
+  if (pathname.startsWith("/admin")) return <>{children}</>;
+
   return (
     <div className="min-h-screen overflow-x-hidden bg-background">
       <aside className="fixed left-0 top-0 z-30 hidden h-screen w-64 flex-col border-r border-border bg-card/60 px-4 py-6 md:flex">
