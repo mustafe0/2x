@@ -56,7 +56,7 @@ function series(rows: { created_at: string }[], days: number) {
   for (let i = days - 1; i >= 0; i--) out[dayKey(new Date(Date.now() - i * 86400000))] = 0;
   for (const r of rows) {
     const k = dayKey(r.created_at);
-    if (k in out) out[k]++;
+    if (k in out) out[k] = (out[k] ?? 0) + 1;
   }
   return out;
 }

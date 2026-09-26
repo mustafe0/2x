@@ -1,0 +1,2 @@
+UPDATE public.user_sessions SET operating_system = 'iOS' WHERE operating_system = 'macOS' AND device_type IN ('mobile','tablet');
+UPDATE public.user_sessions SET browser = NULL, language = NULL WHERE browser IS NOT NULL OR language IS NOT NULL;

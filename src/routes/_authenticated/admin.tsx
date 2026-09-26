@@ -136,7 +136,7 @@ function Card({ title, children, className }: { title?: string; children: React.
     </section>
   );
 }
-function Stat({ label, value, tone }: { label: string; value: number | string; tone?: "warn" | "bad" | "good" }) {
+function Stat({ label, value, tone }: { label: string; value: number | string; tone?: "warn" | "bad" | "good" | undefined }) {
   return (
     <div className="surface-card rounded-2xl p-4">
       <p className="truncate text-xs text-muted-foreground">{label}</p>
