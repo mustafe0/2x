@@ -73,7 +73,12 @@ function HomePage() {
         .limit(120);
       if (error) throw error;
 
-      const candidates = (rows ?? []).filter((r) => !seenIds.has(r.id)) as Candidate[];
+      const all = (rows ?? []) as Candidate[];
+      // Fresh people first; when none remain, resurface people you passed on.
+      let candidates = all.filter((r) => !likedIds.has(r.id) && !passedIds.has(r.id));
+      if (candidates.length === 0) {
+        candidates = all.filter((r) => !likedIds.has(r.id));
+      }
       const city = profile?.city;
       const region = profile?.region;
       return candidates.sort((a, b) => score(b) - score(a));
