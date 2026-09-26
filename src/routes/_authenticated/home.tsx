@@ -42,7 +42,7 @@ function HomePage() {
   }, [user]);
 
   const { data, isLoading } = useQuery({
-    queryKey: ["discovery", user?.id, profile?.city],
+    queryKey: ["discovery", user?.id, profile?.city, profile?.gender],
     enabled: Boolean(user),
     queryFn: async () => {
       const { data: seen } = await supabase
@@ -52,11 +52,15 @@ function HomePage() {
       const seenIds = new Set((seen ?? []).map((s) => s.liked_id));
       seenIds.add(user!.id);
 
-      const { data: rows, error } = await supabase
+      let query = supabase
         .from("profiles")
         .select("*")
         .eq("status", "active")
-        .eq("onboarding_completed", true)
+        .eq("onboarding_completed", true);
+      // Men see women, women see men.
+      if (profile?.gender === "male") query = query.eq("gender", "female");
+      else if (profile?.gender === "female") query = query.eq("gender", "male");
+      const { data: rows, error } = await query
         .order("last_active", { ascending: false })
         .limit(120);
       if (error) throw error;
