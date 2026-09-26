@@ -44,13 +44,21 @@ function HomePage() {
   const { data, isLoading } = useQuery({
     queryKey: ["discovery", user?.id, profile?.city, profile?.gender],
     enabled: Boolean(user),
+    staleTime: 0,
+    refetchOnMount: "always",
+    refetchOnWindowFocus: true,
     queryFn: async () => {
       const { data: seen } = await supabase
         .from("likes")
-        .select("liked_id")
+        .select("liked_id, is_pass")
         .eq("liker_id", user!.id);
-      const seenIds = new Set((seen ?? []).map((s) => s.liked_id));
-      seenIds.add(user!.id);
+      const likedIds = new Set(
+        (seen ?? []).filter((s) => !s.is_pass).map((s) => s.liked_id),
+      );
+      const passedIds = new Set(
+        (seen ?? []).filter((s) => s.is_pass).map((s) => s.liked_id),
+      );
+      likedIds.add(user!.id);
 
       let query = supabase
         .from("profiles")
