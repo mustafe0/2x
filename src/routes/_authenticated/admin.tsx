@@ -425,62 +425,61 @@ function UserDrawer({ id, onClose }: { id: string | null; onClose: () => void })
               )}
             </Card>
 
-            <Card title="Network & location (IP-based, approximate)">
+            <InfoCard icon={Globe} title="Summary">
               {loc ? (
-                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-                  <Field label="IP address" value={loc.ip_address} mono />
-                  <Field label="Country" value={loc.country} />
-                  <Field label="Region / State" value={loc.region} />
-                  <Field label="Admin area" value={loc.administrative_area} />
-                  <Field label="City" value={loc.city} />
-                  <Field label="Timezone" value={loc.timezone} />
-                  <Field label="ISP" value={loc.isp} />
-                  <Field label="ASN" value={loc.asn} mono />
-                  <Field label="Organization" value={loc.organization} />
-                  <Field label="Domain" value={loc.domain} />
-                  <Field label="Approx. coordinates" value={loc.latitude != null ? `${loc.latitude.toFixed(3)}, ${loc.longitude?.toFixed(3)}` : null} mono />
-                  <Field label="Detected" value={fmt(loc.detected_at)} />
-                </div>
+                <>
+                  <Row label="Public IP" value={loc.ip_address} mono />
+                  <Row label="Country" value={loc.country} />
+                  <Row label="City" value={loc.city} />
+                  <Row label="ISP" value={loc.isp} />
+                  <Row label="ASN" value={loc.asn ? (String(loc.asn).startsWith("AS") ? loc.asn : `AS${loc.asn}`) : null} />
+                </>
               ) : <Empty text="No location records yet." />}
-              <p className="mt-3 text-[11px] text-muted-foreground">IP geolocation is approximate and is not GPS.</p>
-            </Card>
+            </InfoCard>
 
-            <Card title="Device">
+            {loc && (
+              <InfoCard icon={Network} title="IP Geolocation" subtitle="IP-based approximate location — not the GPS position.">
+                <Row label="Country" value={loc.country} />
+                <Row label="Region" value={loc.region} />
+                <Row label="City" value={loc.city} />
+                <Row label="Approx. coordinates" value={loc.latitude != null ? `${loc.latitude.toFixed(4)}, ${loc.longitude?.toFixed(4)}` : null} mono />
+                <Row label="Timezone" value={loc.timezone} />
+                <Row label="Organization" value={loc.organization} />
+                <Row label="IP range / domain" value={loc.domain} />
+                <Row label="Detected" value={fmt(loc.detected_at)} />
+              </InfoCard>
+            )}
+
+            <InfoCard icon={Smartphone} title="Device" subtitle="Captured from the user's most recent session.">
               {sess ? (
-                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-                  <Field label="Device type" value={sess.device_type} />
-                  <Field label="Operating system" value={sess.operating_system} />
-                  <Field label="Browser" value={sess.browser} />
-                  <Field label="Language" value={sess.language} />
-                  <Field label="IP" value={sess.ip_address} mono />
-                  <Field label="Seen" value={fmt(sess.created_at)} />
-                </div>
+                <>
+                  <Row label="Operating system" value={sess.operating_system} />
+                  <Row label="Device type" value={<span className="capitalize">{sess.device_type}</span>} />
+                  <Row label="Last active" value={fmt(d.profile.last_active)} />
+                </>
               ) : <Empty text="No sessions yet." />}
-            </Card>
+            </InfoCard>
 
-            <Card title={`IP history (${d.locations.length})`}>
+            <InfoCard icon={History} title={`History (${d.sessions.length} visits)`} subtitle="Every time the user opened the app and what was captured.">
               <div className="space-y-2">
-                {d.locations.map((l: any) => (
-                  <div key={l.id} className="flex justify-between gap-2 border-b border-border/50 pb-2 text-xs">
-                    <span className="font-mono">{l.ip_address}</span>
-                    <span className="truncate text-muted-foreground">{[l.city, l.country].filter(Boolean).join(", ")} · {l.isp}</span>
-                    <span className="shrink-0 text-muted-foreground">{timeAgo(l.detected_at)}</span>
-                  </div>
-                ))}
+                {d.sessions.map((s: any) => {
+                  const t = new Date(s.created_at).getTime();
+                  const l = d.locations.find((x: any) => x.ip_address === s.ip_address && Math.abs(new Date(x.detected_at).getTime() - t) < 120000)
+                    ?? d.locations.find((x: any) => x.ip_address === s.ip_address);
+                  return (
+                    <div key={s.id} className="flex gap-3 rounded-2xl bg-secondary/50 p-3">
+                      <Smartphone className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                      <div className="min-w-0 text-sm">
+                        <p className="font-medium capitalize">{s.operating_system ?? "Unknown"} • {s.device_type ?? "—"}</p>
+                        <p className="truncate font-mono text-xs text-muted-foreground">IP {s.ip_address ?? "—"}</p>
+                        {l && <p className="truncate text-xs text-muted-foreground">{[l.city, l.region, l.country].filter(Boolean).join(", ")}{l.isp ? ` · ${l.isp}` : ""}</p>}
+                        <p className="text-xs text-muted-foreground">{fmt(s.created_at)}</p>
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
-            </Card>
-
-            <Card title={`Session history (${d.sessions.length})`}>
-              <div className="space-y-2">
-                {d.sessions.map((s: any) => (
-                  <div key={s.id} className="flex justify-between gap-2 border-b border-border/50 pb-2 text-xs">
-                    <span className="capitalize">{s.device_type} · {s.operating_system ?? "—"} · {s.browser ?? "—"}</span>
-                    <span className="font-mono text-muted-foreground">{s.ip_address}</span>
-                    <span className="shrink-0 text-muted-foreground">{timeAgo(s.created_at)}</span>
-                  </div>
-                ))}
-              </div>
-            </Card>
+            </InfoCard>
 
             <Card title="Safety">
               <div className="grid grid-cols-2 gap-3 text-sm">
@@ -691,14 +690,12 @@ function SessionsSection({ onOpenUser }: { onOpenUser: (id: string) => void }) {
   const fn = useServerFn(listSessions);
   const q = useQuery({ queryKey: ["admin", "sessions"], queryFn: () => fn() });
   return q.isLoading ? <Loading /> : !q.data?.length ? <Empty text="No sessions yet." /> : (
-    <Table head={["User", "Device", "OS", "Browser", "Language", "IP", "Time"]}>
+    <Table head={["User", "Device type", "Operating system", "IP", "Time"]}>
       {q.data.map((s: any) => (
         <tr key={s.id} className="cursor-pointer hover:bg-secondary/40" onClick={() => onOpenUser(s.user_id)}>
           <Td className="font-medium">{s.user_name}</Td>
           <Td className="capitalize">{s.device_type ?? "—"}</Td>
           <Td>{s.operating_system ?? "—"}</Td>
-          <Td>{s.browser ?? "—"}</Td>
-          <Td>{s.language ?? "—"}</Td>
           <Td className="font-mono text-xs">{s.ip_address}</Td>
           <Td className="text-muted-foreground">{fmt(s.created_at)}</Td>
         </tr>

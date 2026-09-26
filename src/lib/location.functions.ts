@@ -68,31 +68,27 @@ export const recordLocation = createServerFn({ method: "POST" })
     const geo = ip ? await lookup(ip) : null;
 
     const ua = request.headers.get("user-agent") ?? "";
-    const deviceType = /mobile|iphone|android/i.test(ua)
-      ? "mobile"
-      : /tablet|ipad/i.test(ua)
-        ? "tablet"
-        : "desktop";
-    const os = /windows/i.test(ua)
-      ? "Windows"
-      : /mac os|macintosh/i.test(ua)
-        ? "macOS"
+    // Order matters: iPhone/iPad user agents also contain "Mac OS X".
+    const deviceType = /ipad|tablet/i.test(ua)
+      ? "tablet"
+      : /iphone|ipod|android.*mobile|mobile/i.test(ua)
+        ? "mobile"
         : /android/i.test(ua)
-          ? "Android"
-          : /iphone|ipad|ios/i.test(ua)
-            ? "iOS"
-            : /linux/i.test(ua)
-              ? "Linux"
-              : null;
-    const browser = /edg\//i.test(ua)
-      ? "Edge"
-      : /chrome\//i.test(ua)
-        ? "Chrome"
-        : /safari\//i.test(ua)
-          ? "Safari"
-          : /firefox\//i.test(ua)
-            ? "Firefox"
-            : null;
+          ? "tablet"
+          : "desktop";
+    const os = /iphone|ipad|ipod/i.test(ua)
+      ? "iOS"
+      : /android/i.test(ua)
+        ? "Android"
+        : /windows/i.test(ua)
+          ? "Windows"
+          : /cros/i.test(ua)
+            ? "ChromeOS"
+            : /mac os|macintosh/i.test(ua)
+              ? "macOS"
+              : /linux/i.test(ua)
+                ? "Linux"
+                : null;
 
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
@@ -101,8 +97,6 @@ export const recordLocation = createServerFn({ method: "POST" })
       ip_address: ip,
       device_type: deviceType,
       operating_system: os,
-      browser,
-      language: request.headers.get("accept-language")?.split(",")[0] ?? null,
     });
 
     if (geo) {
