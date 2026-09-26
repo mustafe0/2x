@@ -7,6 +7,7 @@ import {
   Activity, ArrowLeft, Ban, BarChart3, FileText, Flag, Globe, LayoutDashboard, Lock, Menu, MonitorSmartphone,
   ScrollText, Search, ShieldCheck, ShieldOff, UserX, Users,
 } from "lucide-react";
+import { History, Network, Smartphone } from "lucide-react";
 import { Area, AreaChart, Bar, BarChart, CartesianGrid, Line, LineChart, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis, Cell } from "recharts";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Input } from "@/components/ui/input";
