@@ -330,6 +330,28 @@ function Field({ label, value, mono }: { label: string; value: React.ReactNode; 
   );
 }
 
+function InfoCard({ icon: Icon, title, subtitle, children }: { icon: React.ComponentType<{ className?: string }>; title: string; subtitle?: string; children: React.ReactNode }) {
+  return (
+    <section className="rounded-3xl border border-border bg-card p-5 shadow-sm">
+      <div className="flex items-center gap-3">
+        <Icon className="h-5 w-5 text-primary" />
+        <h3 className="text-lg font-bold">{title}</h3>
+      </div>
+      {subtitle && <p className="mt-2 text-sm text-muted-foreground">{subtitle}</p>}
+      <div className="mt-3">{children}</div>
+    </section>
+  );
+}
+
+function Row({ label, value, mono }: { label: string; value: React.ReactNode; mono?: boolean }) {
+  return (
+    <div className="flex items-center justify-between gap-4 border-b border-border/60 py-3 last:border-0">
+      <span className="shrink-0 text-sm text-muted-foreground">{label}</span>
+      <span className={cn("min-w-0 truncate text-right text-sm font-medium", mono && "font-mono tracking-wide")}>{value ?? "—"}</span>
+    </div>
+  );
+}
+
 function UserDrawer({ id, onClose }: { id: string | null; onClose: () => void }) {
   const qc = useQueryClient();
   const detailFn = useServerFn(getUserDetail);
