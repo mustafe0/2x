@@ -44,13 +44,21 @@ function HomePage() {
   const { data, isLoading } = useQuery({
     queryKey: ["discovery", user?.id, profile?.city, profile?.gender],
     enabled: Boolean(user),
+    staleTime: 0,
+    refetchOnMount: "always",
+    refetchOnWindowFocus: true,
     queryFn: async () => {
       const { data: seen } = await supabase
         .from("likes")
-        .select("liked_id")
+        .select("liked_id, is_pass")
         .eq("liker_id", user!.id);
-      const seenIds = new Set((seen ?? []).map((s) => s.liked_id));
-      seenIds.add(user!.id);
+      const likedIds = new Set(
+        (seen ?? []).filter((s) => !s.is_pass).map((s) => s.liked_id),
+      );
+      const passedIds = new Set(
+        (seen ?? []).filter((s) => s.is_pass).map((s) => s.liked_id),
+      );
+      likedIds.add(user!.id);
 
       let query = supabase
         .from("profiles")
@@ -65,7 +73,12 @@ function HomePage() {
         .limit(120);
       if (error) throw error;
 
-      const candidates = (rows ?? []).filter((r) => !seenIds.has(r.id)) as Candidate[];
+      const all = (rows ?? []) as Candidate[];
+      // Fresh people first; when none remain, resurface people you passed on.
+      let candidates = all.filter((r) => !likedIds.has(r.id) && !passedIds.has(r.id));
+      if (candidates.length === 0) {
+        candidates = all.filter((r) => !likedIds.has(r.id));
+      }
       const city = profile?.city;
       const region = profile?.region;
       return candidates.sort((a, b) => score(b) - score(a));
