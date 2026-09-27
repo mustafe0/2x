@@ -153,7 +153,7 @@ export const getOverview = createServerFn({ method: "GET" })
 
 export const listUsers = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d) => z.object({ search: z.string().max(100).default(""), status: z.string().default("all") }).parse(d))
+  .validator((d) => z.object({ search: z.string().max(100).default(""), status: z.string().default("all") }).parse(d))
   .handler(async ({ context, data }) => {
     const db = await staffGate(context);
     let q = db.from("profiles").select("id, full_name, gender, date_of_birth, city, region, country, status, camera_verified, onboarding_completed, primary_photo_url, last_active, created_at").order("created_at", { ascending: false }).limit(300);
@@ -188,7 +188,7 @@ export const listUsers = createServerFn({ method: "GET" })
 
 export const getUserDetail = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d) => z.object({ id: z.string().uuid() }).parse(d))
+  .validator((d) => z.object({ id: z.string().uuid() }).parse(d))
   .handler(async ({ context, data }) => {
     const db = await staffGate(context);
     const id = data.id;
@@ -235,7 +235,7 @@ export const getUserDetail = createServerFn({ method: "GET" })
 
 export const userAction = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d) =>
+  .validator((d) =>
     z.object({
       id: z.string().uuid(),
       action: z.enum(["suspend", "unsuspend", "ban", "unban", "delete", "restore"]),
@@ -278,7 +278,7 @@ export const userAction = createServerFn({ method: "POST" })
 
 export const listReports = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d) => z.object({ status: z.string().default("all") }).parse(d))
+  .validator((d) => z.object({ status: z.string().default("all") }).parse(d))
   .handler(async ({ context, data }) => {
     const db = await staffGate(context);
     let q = db.from("reports").select("*").order("created_at", { ascending: false }).limit(300);
@@ -292,7 +292,7 @@ export const listReports = createServerFn({ method: "GET" })
 
 export const updateReport = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d) => z.object({ id: z.string().uuid(), status: z.enum(["open", "under_review", "resolved", "rejected"]), action_taken: z.string().max(500).default("") }).parse(d))
+  .validator((d) => z.object({ id: z.string().uuid(), status: z.enum(["open", "under_review", "resolved", "rejected"]), action_taken: z.string().max(500).default("") }).parse(d))
   .handler(async ({ context, data }) => {
     const db = await staffGate(context);
     await db.from("reports").update({ status: data.status, action_taken: data.action_taken || null, reviewed_by: context.userId, reviewed_at: new Date().toISOString() }).eq("id", data.id);
@@ -304,7 +304,7 @@ export const updateReport = createServerFn({ method: "POST" })
 
 export const listPosts = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d) => z.object({ filter: z.enum(["all", "visible", "hidden"]).default("all") }).parse(d))
+  .validator((d) => z.object({ filter: z.enum(["all", "visible", "hidden"]).default("all") }).parse(d))
   .handler(async ({ context, data }) => {
     const db = await staffGate(context);
     let q = db.from("posts").select("*").order("created_at", { ascending: false }).limit(200);
@@ -328,7 +328,7 @@ export const listPosts = createServerFn({ method: "GET" })
 
 export const postAction = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d) => z.object({ id: z.string().uuid(), action: z.enum(["hide", "unhide", "delete"]), reason: z.string().max(500).default("") }).parse(d))
+  .validator((d) => z.object({ id: z.string().uuid(), action: z.enum(["hide", "unhide", "delete"]), reason: z.string().max(500).default("") }).parse(d))
   .handler(async ({ context, data }) => {
     const db = await staffGate(context);
     if (data.action === "delete") {
@@ -371,7 +371,7 @@ export const listBlocks = createServerFn({ method: "GET" })
 
 export const removeBlock = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d) => z.object({ id: z.string().uuid() }).parse(d))
+  .validator((d) => z.object({ id: z.string().uuid() }).parse(d))
   .handler(async ({ context, data }) => {
     const db = await staffGate(context);
     await db.from("blocks").delete().eq("id", data.id);
@@ -383,7 +383,7 @@ export const removeBlock = createServerFn({ method: "POST" })
 
 export const listLocations = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d) => z.object({ search: z.string().max(100).default("") }).parse(d))
+  .validator((d) => z.object({ search: z.string().max(100).default("") }).parse(d))
   .handler(async ({ context, data }) => {
     const db = await staffGate(context);
     const { data: rows } = await db.from("ip_location_records").select("*").order("detected_at", { ascending: false }).limit(500);
@@ -433,7 +433,7 @@ export const listStaff = createServerFn({ method: "GET" })
 
 export const setStaffRole = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d) => z.object({ email: z.string().email().max(255), role: z.enum(["admin", "moderator"]), grant: z.boolean() }).parse(d))
+  .validator((d) => z.object({ email: z.string().email().max(255), role: z.enum(["admin", "moderator"]), grant: z.boolean() }).parse(d))
   .handler(async ({ context, data }) => {
     const db = await staffGate(context, true);
     const emails = await emailMap(db);
