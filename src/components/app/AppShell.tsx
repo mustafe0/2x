@@ -33,7 +33,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-background">
-      <aside className="fixed left-0 top-0 z-30 hidden h-screen w-64 flex-col border-r border-border bg-card/60 px-4 py-6 md:flex">
+      <aside className="glass-panel fixed left-0 top-0 z-30 hidden h-screen w-64 flex-col rounded-none border-y-0 border-l-0 px-4 py-6 md:flex">
         <LogoWordmark className="px-2" />
         <nav className="mt-8 flex flex-col gap-1">
           {nav.map((item) => {
@@ -77,7 +77,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       <main className="min-h-screen pb-24 md:ml-64 md:pb-10">{children}</main>
 
-      <nav className="safe-bottom fixed bottom-0 left-0 right-0 z-30 grid grid-cols-5 border-t border-border bg-background/95 backdrop-blur md:hidden">
+      <nav className="safe-bottom fixed bottom-0 left-0 right-0 z-30 mx-3 mb-3 grid grid-cols-5 rounded-3xl glass-panel md:hidden">
         {nav.map((item) => {
           const active = pathname.startsWith(item.to);
           return (

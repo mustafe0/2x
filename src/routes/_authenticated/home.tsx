@@ -79,6 +79,10 @@ function HomePage() {
       if (candidates.length === 0) {
         candidates = all.filter((r) => !likedIds.has(r.id));
       }
+      if (candidates.length === 0) {
+        // Nobody new left: bring back everyone seen before.
+        candidates = all.filter((r) => r.id !== user!.id);
+      }
       const city = profile?.city;
       const region = profile?.region;
       return candidates.sort((a, b) => score(b) - score(a));
