@@ -119,28 +119,39 @@ function MessagesPage() {
   );
 
   return (
-    <div className="mx-auto w-full max-w-2xl px-4 py-5">
-      <h1 className="text-2xl font-bold">Messages</h1>
-      <div className="relative mt-4">
-        <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+    <div className="mx-auto w-full max-w-2xl px-4 py-6">
+      <div className="flex items-end justify-between">
+        <div>
+          <h1 className="text-3xl font-extrabold tracking-tight">
+            <span className="text-gradient-brand">Messages</span>
+          </h1>
+          <p className="mt-1 text-sm text-muted-foreground">
+            {(data ?? []).filter((r) => r.unread).length
+              ? `${(data ?? []).filter((r) => r.unread).length} unread`
+              : "All caught up"}
+          </p>
+        </div>
+      </div>
+      <div className="glass-panel relative mt-5 rounded-full">
+        <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
         <Input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search conversations"
-          className="rounded-full pl-9"
+          className="h-12 rounded-full border-0 bg-transparent pl-11"
         />
       </div>
 
       {isLoading ? (
-        <div className="mt-5 space-y-3">
-          {[0, 1, 2].map((i) => (
-            <Skeleton key={i} className="h-16 w-full rounded-2xl" />
+        <div className="mt-6 space-y-3">
+          {[0, 1, 2, 3].map((i) => (
+            <Skeleton key={i} className="h-20 w-full rounded-3xl" />
           ))}
         </div>
       ) : rows.length ? (
-        <ul className="mt-5 space-y-2">
-          {rows.map((row) => (
-            <ConversationRow key={row.id} row={row} />
+        <ul className="mt-6 space-y-2.5">
+          {rows.map((row, i) => (
+            <ConversationRow key={row.id} row={row} delay={i * 40} />
           ))}
         </ul>
       ) : (
@@ -150,33 +161,39 @@ function MessagesPage() {
   );
 }
 
-function ConversationRow({ row }: { row: Row }) {
+function ConversationRow({ row, delay }: { row: Row; delay: number }) {
   const avatar = useSignedUrl("profile-photos", row.other?.primary_photo_url ?? null);
   return (
-    <li>
+    <li className="animate-rise" style={{ animationDelay: `${delay}ms` }}>
       <Link
         to="/messages/$conversationId"
         params={{ conversationId: row.id }}
-        className="surface-card grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-2xl p-3"
+        className="surface-card grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3.5 rounded-3xl p-3.5 transition-transform hover:-translate-y-0.5 active:scale-[0.99]"
       >
-        <div className="grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-full bg-secondary text-xs font-bold">
-          {avatar ? (
-            <img src={avatar} alt="" className="h-full w-full object-cover" />
-          ) : (
-            initials(row.other?.full_name)
-          )}
+        <div className={row.unread ? "ring-gradient rounded-full" : "rounded-full p-[2px]"}>
+          <div className="grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-full bg-secondary text-sm font-bold">
+            {avatar ? (
+              <img src={avatar} alt="" className="h-full w-full object-cover" />
+            ) : (
+              initials(row.other?.full_name)
+            )}
+          </div>
         </div>
         <div className="min-w-0">
-          <p className="truncate text-sm font-semibold">
+          <p className="truncate text-[15px] font-semibold">
             {row.isSupport ? "Tayto Support" : (row.other?.full_name ?? "Tayto user")}
           </p>
-          <p className={`truncate text-xs ${row.unread ? "font-semibold text-foreground" : "text-muted-foreground"}`}>
+          <p className={`mt-0.5 truncate text-sm ${row.unread ? "font-semibold text-foreground" : "text-muted-foreground"}`}>
             {row.preview}
           </p>
         </div>
-        <div className="flex shrink-0 flex-col items-end gap-1">
-          <span className="text-[10px] text-muted-foreground">{timeAgo(row.lastMessageAt)}</span>
-          {row.unread && <span className="h-2.5 w-2.5 rounded-full bg-gradient-brand" />}
+        <div className="flex shrink-0 flex-col items-end gap-1.5">
+          <span className="text-[11px] text-muted-foreground">{timeAgo(row.lastMessageAt)}</span>
+          {row.unread && (
+            <span className="rounded-full bg-gradient-brand px-2 py-0.5 text-[10px] font-bold text-primary-foreground">
+              New
+            </span>
+          )}
         </div>
       </Link>
     </li>
