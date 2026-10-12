@@ -44,9 +44,25 @@ function isH3SwallowedErrorBody(body: string): boolean {
   }
 }
 
+// Hosts like Vercel only expose dashboard settings at runtime (the .env file is
+// read at build time). The public Supabase URL and publishable key are baked
+// into the build as VITE_* values, so reuse them when the server-side names are
+// not configured. Private keys (service role) are never derived this way.
+function ensurePublicServerEnv() {
+  if (typeof process === "undefined" || !process.env) return;
+  const env = process.env;
+  if (!env.SUPABASE_URL && import.meta.env.VITE_SUPABASE_URL) {
+    env.SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
+  }
+  if (!env.SUPABASE_PUBLISHABLE_KEY && import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY) {
+    env.SUPABASE_PUBLISHABLE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+  }
+}
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
+      ensurePublicServerEnv();
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
       return await normalizeCatastrophicSsrResponse(response);
