@@ -51,11 +51,11 @@ function isH3SwallowedErrorBody(body: string): boolean {
 function ensurePublicServerEnv() {
   if (typeof process === "undefined" || !process.env) return;
   const env = process.env;
-  if (!env.SUPABASE_URL && import.meta.env.VITE_SUPABASE_URL) {
-    env.SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
+  if (!env['SUPABASE_URL'] && import.meta.env['VITE_SUPABASE_URL']) {
+    env['SUPABASE_URL'] = import.meta.env['VITE_SUPABASE_URL'];
   }
-  if (!env.SUPABASE_PUBLISHABLE_KEY && import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY) {
-    env.SUPABASE_PUBLISHABLE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+  if (!env['SUPABASE_PUBLISHABLE_KEY'] && import.meta.env['VITE_SUPABASE_PUBLISHABLE_KEY']) {
+    env['SUPABASE_PUBLISHABLE_KEY'] = import.meta.env['VITE_SUPABASE_PUBLISHABLE_KEY'];
   }
 }
 
