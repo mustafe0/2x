@@ -1,4 +1,5 @@
-import logoAsset from "@/assets/tayo-logo.png.asset.json";
+// Official Tayto logo, served from /public so it loads on every host (Lovable, Vercel, etc.).
+const LOGO_SRC = "/tayto-logo.webp";
 import { cn } from "@/lib/utils";
 
 const sizeMap = {
@@ -17,7 +18,7 @@ export function Logo({
 }) {
   return (
     <img
-      src={logoAsset.url}
+      src={LOGO_SRC}
       alt="Tayto"
       width={512}
       height={512}
@@ -37,4 +38,4 @@ export function LogoWordmark({ className }: { className?: string }) {
   );
 }
 
-export const logoUrl = logoAsset.url;
+export const logoUrl = LOGO_SRC;
