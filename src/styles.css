@@ -43,6 +43,9 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-ring-offset-background: var(--background);
+  --color-navigation: var(--navigation);
+  --color-navigation-foreground: var(--navigation-foreground);
+  --color-navigation-active: var(--navigation-active);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -60,6 +63,11 @@
 
 :root {
   --radius: 1.1rem;
+  --navigation: oklch(0.19 0.019 264);
+  --navigation-foreground: oklch(1 0 0);
+  --navigation-active: oklch(1 0 0 / 12%);
+  --mobile-nav-height: calc(76px + env(safe-area-inset-bottom, 0px));
+  --mobile-header-height: calc(60px + env(safe-area-inset-top, 0px));
 
   --background: oklch(0.16 0.024 264);
   --foreground: oklch(0.975 0.006 250);
@@ -142,7 +150,7 @@
   h1,
   h2,
   h3 {
-    letter-spacing: -0.02em;
+    letter-spacing: 0;
   }
 }
 
@@ -197,4 +205,37 @@
 
 @utility animate-rise {
   animation: tayto-rise 0.35s ease-out both;
+}
+
+.mobile-app-header {
+  height: var(--mobile-header-height);
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.mobile-app-nav {
+  height: var(--mobile-nav-height);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.app-main { padding-bottom: calc(var(--mobile-nav-height) + 24px); }
+.app-nav-link[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  bottom: 3px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--navigation-foreground);
+}
+aside .app-nav-link { position: relative; }
+aside .app-nav-link[aria-current="page"]::after { right: 12px; bottom: auto; }
+.discovery-photo {
+  height: clamp(220px, calc(100svh - var(--mobile-header-height) - var(--mobile-nav-height) - 194px), 620px);
+}
+.discovery-actions { height: 88px; }
+@media (min-width: 768px) {
+  .app-main { padding-bottom: 40px; }
+  .discovery-photo { height: auto; aspect-ratio: 3 / 4; max-height: 620px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise { animation: none; }
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0s !important; }
 }

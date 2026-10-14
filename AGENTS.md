@@ -12,4 +12,6 @@
 ## Rules
 - The PWA service worker is a hand-written static file (public/sw.js), not build-generated — it must ship with every hosting target (Lovable, Vercel) regardless of the build output folder.
 - The brand logo is served from public/ (not a Lovable-hosted asset path) — so it loads on external hosts like Vercel.
+- Derive all PWA and touch icons from the official supplied logo; crop empty margins and preserve proportions so installed branding stays consistent.
+- Shared navigation height and discovery image sizing use safe-area-aware CSS dimensions so discovery actions remain above the fixed mobile navigation.
 - src/server.ts fills server-side public Supabase settings from the build-time VITE_* values when missing — external hosts only expose dashboard env vars at runtime; private keys are never derived.

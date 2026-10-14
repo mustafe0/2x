@@ -1,12 +1,12 @@
-// Official Tayto logo, served from /public so it loads on every host (Lovable, Vercel, etc.).
-const LOGO_SRC = "/tayto-logo.webp";
+// Official supplied Nava logo, served locally on every hosting target.
+const LOGO_SRC = "/nava-logo.webp";
 import { cn } from "@/lib/utils";
 
 const sizeMap = {
-  sm: "h-8 w-8",
-  md: "h-11 w-11",
-  lg: "h-16 w-16",
-  xl: "h-28 w-28",
+  sm: "h-9 w-14",
+  md: "h-12 w-16",
+  lg: "h-20 w-28",
+  xl: "h-28 w-40",
 } as const;
 
 export function Logo({
@@ -19,7 +19,7 @@ export function Logo({
   return (
     <img
       src={LOGO_SRC}
-      alt="Tayto"
+      alt="Nava"
       width={512}
       height={512}
       className={cn(sizeMap[size], "shrink-0 object-contain", className)}
@@ -31,9 +31,7 @@ export function LogoWordmark({ className }: { className?: string }) {
   return (
     <span className={cn("flex min-w-0 items-center gap-2", className)}>
       <Logo size="sm" />
-      <span className="truncate text-lg font-black tracking-tight text-gradient-brand">
-        Tayto
-      </span>
+      <span className="truncate text-xl font-bold text-foreground">Nava</span>
     </span>
   );
 }
