@@ -272,7 +272,7 @@ function Thread() {
   }
 
   return (
-    <div className="mx-auto flex h-[calc(100vh-7.5rem)] w-full max-w-2xl flex-col md:h-screen">
+    <div className="mx-auto flex h-[calc(100svh-var(--mobile-header-height)-var(--mobile-nav-height))] w-full max-w-2xl flex-col md:h-screen">
       <header className="grid grid-cols-[auto_auto_minmax(0,1fr)_auto] items-center gap-2 border-b border-border px-3 py-3">
         <Link to="/messages" aria-label="Back" className="grid h-9 w-9 place-items-center rounded-full text-muted-foreground">
           <ArrowLeft className="h-5 w-5" />

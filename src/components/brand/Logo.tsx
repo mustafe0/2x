@@ -30,8 +30,7 @@ export function Logo({
 export function LogoWordmark({ className }: { className?: string }) {
   return (
     <span className={cn("flex min-w-0 items-center gap-2", className)}>
-      <Logo size="sm" />
-      <span className="truncate text-xl font-bold text-foreground">Nava</span>
+      <Logo size="sm" className="h-10 w-20" />
     </span>
   );
 }
