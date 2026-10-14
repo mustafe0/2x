@@ -44,7 +44,7 @@ function Landing() {
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-background">
-      <header className="safe-top mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-5">
+      <header className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-5">
         <LogoWordmark />
         <Button asChild variant="secondary" className="rounded-full">
           <Link to="/auth">Sign in</Link>
