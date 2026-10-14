@@ -14,10 +14,12 @@ import type { Tables } from "@/integrations/supabase/types";
 export const Route = createFileRoute("/_authenticated/liked")({
   head: () => ({
     meta: [
-      { title: "Liked profiles — Tayto" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:type", content: "website" },
+      { title: "Liked profiles — Nava" },
       { name: "description", content: "Everyone you liked, and the people who liked you back." },
-      { property: "og:title", content: "Liked profiles — Tayto" },
-      { property: "og:description", content: "Everyone you liked on Tayto." },
+      { property: "og:title", content: "Liked profiles — Nava" },
+      { property: "og:description", content: "Everyone you liked on Nava." },
       { name: "robots", content: "noindex" },
     ],
   }),

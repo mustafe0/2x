@@ -18,10 +18,12 @@ import type { Tables } from "@/integrations/supabase/types";
 export const Route = createFileRoute("/_authenticated/home")({
   head: () => ({
     meta: [
-      { title: "Discover people — Tayto" },
-      { name: "description", content: "Browse people near you and start a conversation on Tayto." },
-      { property: "og:title", content: "Discover people — Tayto" },
-      { property: "og:description", content: "Browse people near you on Tayto." },
+      { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:type", content: "website" },
+      { title: "Discover people — Nava" },
+      { name: "description", content: "Browse people near you and start a conversation on Nava." },
+      { property: "og:title", content: "Discover people — Nava" },
+      { property: "og:description", content: "Browse people near you on Nava." },
       { name: "robots", content: "noindex" },
     ],
   }),
@@ -143,7 +145,7 @@ function HomePage() {
         ) : (
           <EmptyState
             title="No people nearby yet."
-            body="Check back soon — new people join Tayto every day."
+            body="Check back soon — new people join Nava every day."
           />
         )}
       </div>

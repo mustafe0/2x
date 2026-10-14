@@ -26,10 +26,12 @@ import { friendlyError, initials } from "@/lib/tayo";
 export const Route = createFileRoute("/_authenticated/messages/$conversationId")({
   head: () => ({
     meta: [
-      { title: "Conversation — Tayto" },
-      { name: "description", content: "Your private conversation on Tayto." },
-      { property: "og:title", content: "Conversation — Tayto" },
-      { property: "og:description", content: "Your private conversation on Tayto." },
+      { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:type", content: "website" },
+      { title: "Conversation — Nava" },
+      { name: "description", content: "Your private conversation on Nava." },
+      { property: "og:title", content: "Conversation — Nava" },
+      { property: "og:description", content: "Your private conversation on Nava." },
       { name: "robots", content: "noindex" },
     ],
   }),
@@ -284,7 +286,7 @@ function Thread() {
         </div>
         <div className="min-w-0">
           <p className="truncate text-sm font-semibold">
-            {header?.profile?.full_name ?? "Tayto user"}
+            {header?.profile?.full_name ?? "Nava user"}
           </p>
           <p className="truncate text-xs text-muted-foreground">
             {otherTyping ? "typing…" : "Tap to keep chatting"}
@@ -433,7 +435,7 @@ function Bubble({
       <div className="max-w-[78%]">
         {message.is_support && (
           <p className="mb-1 text-[10px] font-bold uppercase tracking-wide text-muted-foreground">
-            Tayto team
+            Nava team
           </p>
         )}
         <div

@@ -12,10 +12,12 @@ import { friendlyError } from "@/lib/tayo";
 export const Route = createFileRoute("/reset-password")({
   head: () => ({
     meta: [
-      { title: "Choose a new password — Tayto" },
-      { name: "description", content: "Set a new password for your Tayto account." },
-      { property: "og:title", content: "Choose a new password — Tayto" },
-      { property: "og:description", content: "Set a new password for your Tayto account." },
+      { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:type", content: "website" },
+      { title: "Choose a new password — Nava" },
+      { name: "description", content: "Set a new password for your Nava account." },
+      { property: "og:title", content: "Choose a new password — Nava" },
+      { property: "og:description", content: "Set a new password for your Nava account." },
       { name: "robots", content: "noindex" },
     ],
   }),

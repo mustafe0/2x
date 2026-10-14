@@ -19,10 +19,12 @@ export const Route = createFileRoute("/auth")({
   validateSearch: searchSchema,
   head: () => ({
     meta: [
-      { title: "Sign in to Tayto" },
-      { name: "description", content: "Sign in or create your Tayto account to start meeting people nearby." },
-      { property: "og:title", content: "Sign in to Tayto" },
-      { property: "og:description", content: "Sign in or create your Tayto account." },
+      { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:type", content: "website" },
+      { title: "Sign in to Nava" },
+      { name: "description", content: "Sign in or create your Nava account to start meeting people nearby." },
+      { property: "og:title", content: "Sign in to Nava" },
+      { property: "og:description", content: "Sign in or create your Nava account." },
       { name: "robots", content: "noindex" },
     ],
   }),
@@ -77,7 +79,7 @@ function AuthPage() {
           setSent("verify");
           return;
         }
-        toast.success("Welcome to Tayto!");
+        toast.success("Welcome to Nava!");
       } else {
         const { error } = await supabase.auth.signInWithPassword({
           email: parsed.data.email,
@@ -118,7 +120,7 @@ function AuthPage() {
         <h1 className="text-2xl font-bold">Check your email</h1>
         <p className="mt-3 text-sm text-muted-foreground">
           {sent === "verify"
-            ? `We sent a confirmation link to ${email}. Open it to activate your Tayto account.`
+            ? `We sent a confirmation link to ${email}. Open it to activate your Nava account.`
             : `We sent a password reset link to ${email}.`}
         </p>
         <Button variant="outline" className="mt-6 w-full rounded-full" onClick={() => setSent(null)}>
@@ -134,7 +136,7 @@ function AuthPage() {
         {tab === "signup" ? "Create your account" : "Welcome back"}
       </h1>
       <p className="mt-2 text-sm text-muted-foreground">
-        {tab === "signup" ? "Tayto is for adults 18 and over." : "Sign in to continue."}
+        {tab === "signup" ? "Nava is for adults 18 and over." : "Sign in to continue."}
       </p>
 
       <div className="mt-6 grid grid-cols-2 gap-1 rounded-full bg-secondary p-1">

@@ -26,10 +26,12 @@ import { friendlyError, initials, timeAgo } from "@/lib/tayo";
 export const Route = createFileRoute("/_authenticated/feed")({
   head: () => ({
     meta: [
-      { title: "Feed — Tayto" },
-      { name: "description", content: "Share photos, videos and thoughts with the Tayto community." },
-      { property: "og:title", content: "Feed — Tayto" },
-      { property: "og:description", content: "Share photos, videos and thoughts on Tayto." },
+      { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:type", content: "website" },
+      { title: "Feed — Nava" },
+      { name: "description", content: "Share photos, videos and thoughts with the Nava community." },
+      { property: "og:title", content: "Feed — Nava" },
+      { property: "og:description", content: "Share photos, videos and thoughts on Nava." },
       { name: "robots", content: "noindex" },
     ],
   }),
@@ -257,7 +259,7 @@ function PostCard({ post, onChanged }: { post: PostRow; onChanged: () => void })
   async function share() {
     const url = `${window.location.origin}/feed`;
     try {
-      if (navigator.share) await navigator.share({ title: "Tayto", url });
+      if (navigator.share) await navigator.share({ title: "Nava", url });
       else {
         await navigator.clipboard.writeText(url);
         toast.success("Link copied.");
