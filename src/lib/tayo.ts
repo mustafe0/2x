@@ -29,12 +29,12 @@ export function locationLabel(p: {
 }
 
 export function initials(name: string | null | undefined) {
-  if (!name) return "T";
+  if (!name) return "N";
   return name
     .split(" ")
     .filter(Boolean)
     .slice(0, 2)
-    .map((n) => n[0]!.toUpperCase())
+    .map((n) => n.charAt(0).toUpperCase())
     .join("");
 }
 

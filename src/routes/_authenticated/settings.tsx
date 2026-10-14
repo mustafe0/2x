@@ -14,10 +14,12 @@ import { friendlyError } from "@/lib/tayo";
 export const Route = createFileRoute("/_authenticated/settings")({
   head: () => ({
     meta: [
-      { title: "Settings — Tayto" },
-      { name: "description", content: "Manage your Tayto account, security and blocked users." },
-      { property: "og:title", content: "Settings — Tayto" },
-      { property: "og:description", content: "Manage your Tayto account." },
+      { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:type", content: "website" },
+      { title: "Settings — Nava" },
+      { name: "description", content: "Manage your Nava account, security and blocked users." },
+      { property: "og:title", content: "Settings — Nava" },
+      { property: "og:description", content: "Manage your Nava account." },
       { name: "robots", content: "noindex" },
     ],
   }),

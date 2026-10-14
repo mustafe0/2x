@@ -26,10 +26,12 @@ import { friendlyError, initials } from "@/lib/tayo";
 export const Route = createFileRoute("/_authenticated/messages/$conversationId")({
   head: () => ({
     meta: [
-      { title: "Conversation — Tayto" },
-      { name: "description", content: "Your private conversation on Tayto." },
-      { property: "og:title", content: "Conversation — Tayto" },
-      { property: "og:description", content: "Your private conversation on Tayto." },
+      { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:type", content: "website" },
+      { title: "Conversation — Nava" },
+      { name: "description", content: "Your private conversation on Nava." },
+      { property: "og:title", content: "Conversation — Nava" },
+      { property: "og:description", content: "Your private conversation on Nava." },
       { name: "robots", content: "noindex" },
     ],
   }),
@@ -270,7 +272,7 @@ function Thread() {
   }
 
   return (
-    <div className="mx-auto flex h-[calc(100vh-7.5rem)] w-full max-w-2xl flex-col md:h-screen">
+    <div className="mx-auto flex h-[calc(100svh-var(--mobile-header-height)-var(--mobile-nav-height))] w-full max-w-2xl flex-col md:h-screen">
       <header className="grid grid-cols-[auto_auto_minmax(0,1fr)_auto] items-center gap-2 border-b border-border px-3 py-3">
         <Link to="/messages" aria-label="Back" className="grid h-9 w-9 place-items-center rounded-full text-muted-foreground">
           <ArrowLeft className="h-5 w-5" />
@@ -284,7 +286,7 @@ function Thread() {
         </div>
         <div className="min-w-0">
           <p className="truncate text-sm font-semibold">
-            {header?.profile?.full_name ?? "Tayto user"}
+            {header?.profile?.full_name ?? "Nava user"}
           </p>
           <p className="truncate text-xs text-muted-foreground">
             {otherTyping ? "typing…" : "Tap to keep chatting"}
@@ -433,7 +435,7 @@ function Bubble({
       <div className="max-w-[78%]">
         {message.is_support && (
           <p className="mb-1 text-[10px] font-bold uppercase tracking-wide text-muted-foreground">
-            Tayto team
+            Nava team
           </p>
         )}
         <div

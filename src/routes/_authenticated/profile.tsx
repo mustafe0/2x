@@ -17,10 +17,12 @@ import { calcAge, friendlyError, locationLabel, timeAgo } from "@/lib/tayo";
 export const Route = createFileRoute("/_authenticated/profile")({
   head: () => ({
     meta: [
-      { title: "Your profile — Tayto" },
-      { name: "description", content: "Manage your Tayto photos, bio and posts." },
-      { property: "og:title", content: "Your profile — Tayto" },
-      { property: "og:description", content: "Manage your Tayto profile." },
+      { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:type", content: "website" },
+      { title: "Your profile — Nava" },
+      { name: "description", content: "Manage your Nava photos, bio and posts." },
+      { property: "og:title", content: "Your profile — Nava" },
+      { property: "og:description", content: "Manage your Nava profile." },
       { name: "robots", content: "noindex" },
     ],
   }),

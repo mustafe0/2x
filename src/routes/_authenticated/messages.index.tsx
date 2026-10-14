@@ -13,10 +13,12 @@ import { initials, timeAgo } from "@/lib/tayo";
 export const Route = createFileRoute("/_authenticated/messages/")({
   head: () => ({
     meta: [
-      { title: "Messages — Tayto" },
-      { name: "description", content: "Your private Tayto conversations." },
-      { property: "og:title", content: "Messages — Tayto" },
-      { property: "og:description", content: "Your private Tayto conversations." },
+      { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:type", content: "website" },
+      { title: "Messages — Nava" },
+      { name: "description", content: "Your private Nava conversations." },
+      { property: "og:title", content: "Messages — Nava" },
+      { property: "og:description", content: "Your private Nava conversations." },
       { name: "robots", content: "noindex" },
     ],
   }),
@@ -181,7 +183,7 @@ function ConversationRow({ row, delay }: { row: Row; delay: number }) {
         </div>
         <div className="min-w-0">
           <p className="truncate text-[15px] font-semibold">
-            {row.isSupport ? "Tayto Support" : (row.other?.full_name ?? "Tayto user")}
+            {row.isSupport ? "Nava Support" : (row.other?.full_name ?? "Nava user")}
           </p>
           <p className={`mt-0.5 truncate text-sm ${row.unread ? "font-semibold text-foreground" : "text-muted-foreground"}`}>
             {row.preview}

@@ -55,7 +55,7 @@ export function InstallPrompt() {
       <div className="surface-card flex items-center gap-3 rounded-3xl p-3">
         <Logo size="md" />
         <div className="min-w-0 flex-1">
-          <p className="text-sm font-semibold">Install Tayto</p>
+          <p className="text-sm font-semibold">Install Nava</p>
           <p className="text-xs text-muted-foreground">
             {ios ? (
               <>Tap <Share className="inline h-3.5 w-3.5" /> then “Add to Home Screen”.</>

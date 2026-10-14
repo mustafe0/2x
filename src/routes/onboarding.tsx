@@ -15,10 +15,12 @@ import { friendlyError, isAdult } from "@/lib/tayo";
 export const Route = createFileRoute("/onboarding")({
   head: () => ({
     meta: [
-      { title: "Set up your Tayto profile" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:type", content: "website" },
+      { title: "Set up your Nava profile" },
       { name: "description", content: "Add your photos, take a verification photo and tell people about yourself." },
-      { property: "og:title", content: "Set up your Tayto profile" },
-      { property: "og:description", content: "Add photos and complete your Tayto profile." },
+      { property: "og:title", content: "Set up your Nava profile" },
+      { property: "og:description", content: "Add photos and complete your Nava profile." },
       { name: "robots", content: "noindex" },
     ],
   }),
@@ -110,7 +112,7 @@ function Onboarding() {
       return;
     }
     if (!isAdult(dob)) {
-      toast.error("You must be 18 or older to use Tayto.");
+      toast.error("You must be 18 or older to use Nava.");
       return;
     }
     setBusy(true);

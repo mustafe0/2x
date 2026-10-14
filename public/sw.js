@@ -1,9 +1,9 @@
-/* Tayto service worker — caches only safe, public static files.
+/* Nava service worker — caches only safe, public static files.
  * Never caches auth, Supabase, server functions or admin data. */
-const VERSION = "tayto-v2";
+const VERSION = "nava-v3";
 const STATIC_CACHE = `${VERSION}-static`;
 const PAGE_CACHE = `${VERSION}-pages`;
-const PRECACHE = ["/manifest.webmanifest", "/tayto-logo.webp", "/favicon.png", "/icon-192.png", "/icon-512.png"];
+const PRECACHE = ["/manifest.webmanifest", "/nava-logo.webp", "/favicon.png", "/icon-192.png", "/icon-512.png"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(STATIC_CACHE).then((c) => c.addAll(PRECACHE)).catch(() => {}));

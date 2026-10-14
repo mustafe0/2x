@@ -27,10 +27,10 @@ import {
 export const Route = createFileRoute("/_authenticated/admin")({
   head: () => ({
     meta: [
-      { title: "Admin Console — Tayto" },
-      { name: "description", content: "Tayto staff console for moderation, users and analytics." },
-      { property: "og:title", content: "Admin Console — Tayto" },
-      { property: "og:description", content: "Tayto staff console." },
+      { title: "Admin Console — Nava" },
+      { name: "description", content: "Nava staff console for moderation, users and analytics." },
+      { property: "og:title", content: "Admin Console — Nava" },
+      { property: "og:description", content: "Nava staff console." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },

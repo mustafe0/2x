@@ -6,6 +6,7 @@ import { Flag, Heart, MapPin, MessageCircle, ShieldCheck, X } from "lucide-react
 import { EmptyState } from "@/components/app/EmptyState";
 import { ReportDialog } from "@/components/app/ReportDialog";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
 import { useSignedUrl } from "@/lib/media";
@@ -17,10 +18,12 @@ import type { Tables } from "@/integrations/supabase/types";
 export const Route = createFileRoute("/_authenticated/home")({
   head: () => ({
     meta: [
-      { title: "Discover people — Tayto" },
-      { name: "description", content: "Browse people near you and start a conversation on Tayto." },
-      { property: "og:title", content: "Discover people — Tayto" },
-      { property: "og:description", content: "Browse people near you on Tayto." },
+      { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:type", content: "website" },
+      { title: "Discover people — Nava" },
+      { name: "description", content: "Browse people near you and start a conversation on Nava." },
+      { property: "og:title", content: "Discover people — Nava" },
+      { property: "og:description", content: "Browse people near you on Nava." },
       { name: "robots", content: "noindex" },
     ],
   }),
@@ -120,13 +123,13 @@ function HomePage() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-xl px-4 py-5">
+    <div className="mx-auto w-full max-w-xl px-4 py-4 md:py-7">
       <h1 className="text-2xl font-bold">Discover</h1>
       <p className="mt-1 text-sm text-muted-foreground">
         People near {profile?.city ? profile.city : "you"}
       </p>
 
-      <div className="mt-5">
+      <div className="mt-4">
         {isLoading ? (
           <Skeleton className="aspect-[3/4] w-full rounded-3xl" />
         ) : current ? (
@@ -142,7 +145,7 @@ function HomePage() {
         ) : (
           <EmptyState
             title="No people nearby yet."
-            body="Check back soon — new people join Tayto every day."
+            body="Check back soon — new people join Nava every day."
           />
         )}
       </div>
@@ -179,20 +182,20 @@ function DiscoveryCard({
 
   return (
     <article className="surface-card overflow-hidden rounded-3xl">
-      <div className="relative aspect-[3/4] w-full bg-secondary">
+      <div className="discovery-photo relative w-full overflow-hidden bg-secondary">
         {photo ? (
           <img src={photo} alt={person.full_name} className="h-full w-full object-cover" />
         ) : (
           <Skeleton className="h-full w-full" />
         )}
-        <button
+        <Button variant="ghost" size="icon"
           type="button"
           onClick={onReport}
           aria-label="Report this profile"
-          className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-background/70 text-muted-foreground"
+          className="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full bg-background/70 text-foreground hover:bg-background/90"
         >
           <Flag className="h-4 w-4" />
-        </button>
+        </Button>
         <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-background via-background/80 to-transparent p-4">
           <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
             <h2 className="truncate text-xl font-bold">
@@ -218,33 +221,33 @@ function DiscoveryCard({
         </div>
       </div>
 
-      <div className="flex items-center justify-center gap-4 p-4">
-        <button
+      <div className="discovery-actions flex items-center justify-center gap-5 border-t border-border bg-card px-4">
+        <Button variant="secondary" size="icon"
           type="button"
           disabled={busy}
           onClick={onPass}
           aria-label="Pass"
-          className="grid h-14 w-14 place-items-center rounded-full border border-border bg-secondary text-muted-foreground transition-transform active:scale-95"
+          className="grid h-14 w-14 place-items-center rounded-full border border-border bg-secondary text-foreground transition-transform active:scale-95 [&_svg]:size-6"
         >
           <X className="h-6 w-6" />
-        </button>
-        <button
+        </Button>
+        <Button size="icon"
           type="button"
           disabled={busy}
           onClick={onLike}
           aria-label="Like"
-          className="grid h-16 w-16 place-items-center rounded-full bg-gradient-brand text-primary-foreground shadow-lg transition-transform active:scale-95"
+          className="grid h-16 w-16 place-items-center rounded-full bg-gradient-brand text-primary-foreground shadow-lg transition-transform active:scale-95 [&_svg]:size-7"
         >
           <Heart className="h-7 w-7" />
-        </button>
-        <button
+        </Button>
+        <Button variant="secondary" size="icon"
           type="button"
           onClick={onMessage}
           aria-label="Message"
-          className="grid h-14 w-14 place-items-center rounded-full border border-border bg-secondary text-foreground transition-transform active:scale-95"
+          className="grid h-14 w-14 place-items-center rounded-full border border-border bg-secondary text-foreground transition-transform active:scale-95 [&_svg]:size-6"
         >
           <MessageCircle className="h-6 w-6" />
-        </button>
+        </Button>
       </div>
     </article>
   );

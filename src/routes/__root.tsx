@@ -87,17 +87,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "theme-color", content: "#12151f" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-status-bar-style", content: "black-translucent" },
-      { name: "apple-mobile-web-app-title", content: "Tayto" },
-      { title: "Tayto — Meet people nearby" },
+      { name: "apple-mobile-web-app-title", content: "Nava" },
+      { title: "Nava — Meet people nearby" },
       {
         name: "description",
         content:
-          "Tayto is a modern dating and social app: build a verified profile, discover people nearby, share posts and chat privately.",
+          "Nava is a modern dating and social app: build a verified profile, discover people nearby, share posts and chat privately.",
       },
-      { property: "og:title", content: "Tayto — Meet people nearby" },
+      { property: "og:title", content: "Nava — Meet people nearby" },
       {
         property: "og:description",
-        content: "Discover compatible people nearby, share posts and chat privately on Tayto.",
+        content: "Discover compatible people nearby, share posts and chat privately on Nava.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
