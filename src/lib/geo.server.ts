@@ -124,16 +124,16 @@ export function edgeGeo(request: Request): Partial<Geo> {
     }
   };
   return {
-    country: str(cf.country) ?? dec(h.get("x-vercel-ip-country")) ?? dec(h.get("cf-ipcountry")),
-    region: str(cf.region) ?? dec(h.get("x-vercel-ip-country-region")),
-    administrative_area: str(cf.regionCode) ?? dec(h.get("x-vercel-ip-country-region")),
-    city: str(cf.city) ?? dec(h.get("x-vercel-ip-city")),
-    isp: str(cf.asOrganization),
-    asn: cf.asn != null ? `AS${cf.asn}` : null,
-    organization: str(cf.asOrganization),
-    latitude: num(cf.latitude) ?? num(h.get("x-vercel-ip-latitude")),
-    longitude: num(cf.longitude) ?? num(h.get("x-vercel-ip-longitude")),
-    timezone: str(cf.timezone) ?? dec(h.get("x-vercel-ip-timezone")),
+    country: str(cf["country"]) ?? dec(h.get("x-vercel-ip-country")) ?? dec(h.get("cf-ipcountry")),
+    region: str(cf["region"]) ?? dec(h.get("x-vercel-ip-country-region")),
+    administrative_area: str(cf["regionCode"]) ?? dec(h.get("x-vercel-ip-country-region")),
+    city: str(cf["city"]) ?? dec(h.get("x-vercel-ip-city")),
+    isp: str(cf["asOrganization"]),
+    asn: cf["asn"] != null ? `AS${cf["asn"]}` : null,
+    organization: str(cf["asOrganization"]),
+    latitude: num(cf["latitude"]) ?? num(h.get("x-vercel-ip-latitude")),
+    longitude: num(cf["longitude"]) ?? num(h.get("x-vercel-ip-longitude")),
+    timezone: str(cf["timezone"]) ?? dec(h.get("x-vercel-ip-timezone")),
   };
 }
 
