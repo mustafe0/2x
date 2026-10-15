@@ -1,57 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { getRequest } from "@tanstack/react-start/server";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-
-type Geo = {
-  ip: string | null;
-  country: string | null;
-  region: string | null;
-  administrative_area: string | null;
-  city: string | null;
-  isp: string | null;
-  asn: string | null;
-  organization: string | null;
-  domain: string | null;
-  latitude: number | null;
-  longitude: number | null;
-  timezone: string | null;
-};
-
-function clientIp(headers: Headers) {
-  const candidates = [
-    headers.get("cf-connecting-ip"),
-    headers.get("x-real-ip"),
-    headers.get("x-forwarded-for")?.split(",")[0]?.trim(),
-  ];
-  return candidates.find((v) => v && v.length > 2) ?? null;
-}
-
-async function lookup(ip: string): Promise<Geo | null> {
-  try {
-    const res = await fetch(`https://ipwho.is/${encodeURIComponent(ip)}`, {
-      headers: { accept: "application/json" },
-    });
-    if (!res.ok) return null;
-    const j = (await res.json()) as any;
-    if (j.success === false) return null;
-    return {
-      ip,
-      country: j.country ?? null,
-      region: j.region ?? null,
-      administrative_area: j.region_code ?? j.region ?? null,
-      city: j.city ?? null,
-      isp: j.connection?.isp ?? null,
-      asn: j.connection?.asn ? String(j.connection.asn) : null,
-      organization: j.connection?.org ?? null,
-      domain: j.connection?.domain ?? null,
-      latitude: typeof j.latitude === "number" ? j.latitude : null,
-      longitude: typeof j.longitude === "number" ? j.longitude : null,
-      timezone: j.timezone?.id ?? null,
-    };
-  } catch {
-    return null;
-  }
-}
+import { clientIp, lookupGeo } from "./geo.server";
 
 /**
  * Records approximate, IP-derived location for the signed-in user.
@@ -65,7 +15,7 @@ export const recordLocation = createServerFn({ method: "POST" })
     const { supabase, userId } = context;
     const request = getRequest();
     const ip = clientIp(request.headers);
-    const geo = ip ? await lookup(ip) : null;
+    const geo = ip ? await lookupGeo(ip, request) : null;
 
     const ua = request.headers.get("user-agent") ?? "";
     // Order matters: iPhone/iPad user agents also contain "Mac OS X".

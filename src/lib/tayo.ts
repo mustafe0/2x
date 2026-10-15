@@ -51,7 +51,16 @@ export function timeAgo(iso: string) {
 }
 
 export function friendlyError(error: unknown) {
-  const message = error instanceof Error ? error.message : String(error ?? "");
+  // Supabase errors are plain objects with a message, not Error instances.
+  const message =
+    error instanceof Error
+      ? error.message
+      : error && typeof error === "object" && "message" in error
+        ? String((error as { message: unknown }).message ?? "")
+        : String(error ?? "");
+  if (/\bblocked\b|is_blocked_pair/i.test(message))
+    return "You can't interact with this person.";
+  if (/account unavailable/i.test(message)) return "This account isn't available right now.";
   if (/invalid login credentials/i.test(message)) return "That email or password isn't right.";
   if (/already registered|already exists/i.test(message))
     return "An account with that email already exists.";

@@ -51,16 +51,24 @@ function HomePage() {
     refetchOnMount: "always",
     refetchOnWindowFocus: true,
     queryFn: async () => {
-      const { data: seen } = await supabase
-        .from("likes")
-        .select("liked_id, is_pass")
-        .eq("liker_id", user!.id);
+      const [{ data: seen }, { data: blockRows }] = await Promise.all([
+        supabase.from("likes").select("liked_id, is_pass").eq("liker_id", user!.id),
+        supabase
+          .from("blocks")
+          .select("blocker_id, blocked_id")
+          .or(`blocker_id.eq.${user!.id},blocked_id.eq.${user!.id}`),
+      ]);
       const likedIds = new Set(
         (seen ?? []).filter((s) => !s.is_pass).map((s) => s.liked_id),
       );
       const passedIds = new Set(
         (seen ?? []).filter((s) => s.is_pass).map((s) => s.liked_id),
       );
+      // People in a block with you (either direction) never appear.
+      const blockedIds = new Set(
+        (blockRows ?? []).map((b) => (b.blocker_id === user!.id ? b.blocked_id : b.blocker_id)),
+      );
+      blockedIds.add(user!.id);
       likedIds.add(user!.id);
 
       let query = supabase
@@ -76,7 +84,7 @@ function HomePage() {
         .limit(120);
       if (error) throw error;
 
-      const all = (rows ?? []) as Candidate[];
+      const all = ((rows ?? []) as Candidate[]).filter((r) => !blockedIds.has(r.id));
       // Fresh people first; when none remain, resurface people you passed on.
       let candidates = all.filter((r) => !likedIds.has(r.id) && !passedIds.has(r.id));
       if (candidates.length === 0) {
