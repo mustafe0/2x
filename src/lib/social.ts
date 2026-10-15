@@ -2,6 +2,17 @@ import { supabase } from "@/integrations/supabase/client";
 
 export async function likeProfile(me: string, target: string, isPass = false) {
   if (me === target) throw new Error("self");
+  if (!isPass) {
+    // Changing your mind on someone you passed: replace the pass with a like
+    // so the mutual-match check runs again.
+    const { error: delError } = await supabase
+      .from("likes")
+      .delete()
+      .eq("liker_id", me)
+      .eq("liked_id", target)
+      .eq("is_pass", true);
+    if (delError) throw delError;
+  }
   const { error } = await supabase
     .from("likes")
     .upsert(
