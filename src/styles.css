@@ -141,16 +141,34 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
-    font-family:
-      ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Inter, sans-serif;
+    font-family: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
     overflow-x: hidden;
     overscroll-behavior-y: none;
+    -webkit-font-smoothing: antialiased;
+    background-image:
+      radial-gradient(60rem 30rem at 85% -10%, oklch(0.55 0.26 295 / 14%), transparent 60%),
+      radial-gradient(50rem 28rem at -10% 10%, oklch(0.84 0.25 133 / 8%), transparent 60%);
+    background-attachment: fixed;
   }
 
   h1,
   h2,
   h3 {
-    letter-spacing: 0;
+    font-family: "Sora", "Manrope", ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: -0.01em;
+  }
+
+  button,
+  a {
+    transition:
+      background-color var(--transition-smooth),
+      color var(--transition-smooth),
+      opacity var(--transition-smooth),
+      transform var(--transition-smooth);
+  }
+
+  button:active:not(:disabled) {
+    transform: scale(0.97);
   }
 }
 
