@@ -21,10 +21,10 @@ export const Route = createFileRoute("/auth")({
     meta: [
       { name: "twitter:card", content: "summary_large_image" },
       { property: "og:type", content: "website" },
-      { title: "Sign in to Nava" },
-      { name: "description", content: "Sign in or create your Nava account to start meeting people nearby." },
-      { property: "og:title", content: "Sign in to Nava" },
-      { property: "og:description", content: "Sign in or create your Nava account." },
+      { title: "Sign in to Navos" },
+      { name: "description", content: "Sign in or create your Navos account to start meeting people nearby." },
+      { property: "og:title", content: "Sign in to Navos" },
+      { property: "og:description", content: "Sign in or create your Navos account." },
       { name: "robots", content: "noindex" },
     ],
   }),
@@ -79,7 +79,7 @@ function AuthPage() {
           setSent("verify");
           return;
         }
-        toast.success("Welcome to Nava!");
+        toast.success("Welcome to Navos!");
       } else {
         const { error } = await supabase.auth.signInWithPassword({
           email: parsed.data.email,
@@ -120,7 +120,7 @@ function AuthPage() {
         <h1 className="text-2xl font-bold">Check your email</h1>
         <p className="mt-3 text-sm text-muted-foreground">
           {sent === "verify"
-            ? `We sent a confirmation link to ${email}. Open it to activate your Nava account.`
+            ? `We sent a confirmation link to ${email}. Open it to activate your Navos account.`
             : `We sent a password reset link to ${email}.`}
         </p>
         <Button variant="outline" className="mt-6 w-full rounded-full" onClick={() => setSent(null)}>
@@ -136,7 +136,7 @@ function AuthPage() {
         {tab === "signup" ? "Create your account" : "Welcome back"}
       </h1>
       <p className="mt-2 text-sm text-muted-foreground">
-        {tab === "signup" ? "Nava is for adults 18 and over." : "Sign in to continue."}
+        {tab === "signup" ? "Navos is for adults 18 and over." : "Sign in to continue."}
       </p>
 
       <div className="mt-6 grid grid-cols-2 gap-1 rounded-full bg-secondary p-1">

@@ -5,7 +5,7 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Nava design system — premium dark social/dating aesthetic.
+ * Navos design system — premium dark social/dating aesthetic.
  * Brand gradient: signal green -> teal -> electric blue -> violet.
  * All colors are oklch semantic tokens. Never hardcode colors in components.
  */
@@ -216,13 +216,13 @@
   padding: 2px;
 }
 
-@keyframes nava-rise {
+@keyframes navos-rise {
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
 @utility animate-rise {
-  animation: nava-rise 0.35s ease-out both;
+  animation: navos-rise 0.35s ease-out both;
 }
 
 .mobile-app-header {

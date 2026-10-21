@@ -28,10 +28,10 @@ export const Route = createFileRoute("/_authenticated/feed")({
     meta: [
       { name: "twitter:card", content: "summary_large_image" },
       { property: "og:type", content: "website" },
-      { title: "Feed — Nava" },
-      { name: "description", content: "Share photos, videos and thoughts with the Nava community." },
-      { property: "og:title", content: "Feed — Nava" },
-      { property: "og:description", content: "Share photos, videos and thoughts on Nava." },
+      { title: "Feed — Navos" },
+      { name: "description", content: "Share photos, videos and thoughts with the Navos community." },
+      { property: "og:title", content: "Feed — Navos" },
+      { property: "og:description", content: "Share photos, videos and thoughts on Navos." },
       { name: "robots", content: "noindex" },
     ],
   }),
@@ -259,7 +259,7 @@ function PostCard({ post, onChanged }: { post: PostRow; onChanged: () => void })
   async function share() {
     const url = `${window.location.origin}/feed`;
     try {
-      if (navigator.share) await navigator.share({ title: "Nava", url });
+      if (navigator.share) await navigator.share({ title: "Navos", url });
       else {
         await navigator.clipboard.writeText(url);
         toast.success("Link copied.");

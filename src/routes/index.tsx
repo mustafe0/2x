@@ -10,16 +10,16 @@ export const Route = createFileRoute("/")({
     meta: [
       { name: "twitter:card", content: "summary_large_image" },
       { property: "og:type", content: "website" },
-      { title: "Nava — Meet people nearby" },
+      { title: "Navos — Meet people nearby" },
       {
         name: "description",
         content:
-          "Join Nava to meet verified people near you. Build your profile, discover matches by location, share posts and chat privately.",
+          "Join Navos to meet verified people near you. Build your profile, discover matches by location, share posts and chat privately.",
       },
-      { property: "og:title", content: "Nava — Meet people nearby" },
+      { property: "og:title", content: "Navos — Meet people nearby" },
       {
         property: "og:description",
-        content: "Verified profiles, location-based discovery, private chat. Join Nava today.",
+        content: "Verified profiles, location-based discovery, private chat. Join Navos today.",
       },
     ],
   }),
@@ -55,7 +55,7 @@ function Landing() {
         <section className="flex flex-col items-center pt-10 text-center md:pt-20">
           <Logo size="xl" className="drop-shadow-2xl" />
           <h1 className="mt-8 max-w-3xl text-4xl font-black leading-tight md:text-6xl">
-            Meet people <span className="text-gradient-brand">near you</span> on Nava
+            Meet people <span className="text-gradient-brand">near you</span> on Navos
           </h1>
           <p className="mt-5 max-w-xl text-base text-muted-foreground md:text-lg">
             A modern dating and social experience: verified profiles, discovery by location, a

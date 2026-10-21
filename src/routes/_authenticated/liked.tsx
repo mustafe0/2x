@@ -16,10 +16,10 @@ export const Route = createFileRoute("/_authenticated/liked")({
     meta: [
       { name: "twitter:card", content: "summary_large_image" },
       { property: "og:type", content: "website" },
-      { title: "Liked profiles — Nava" },
+      { title: "Liked profiles — Navos" },
       { name: "description", content: "Everyone you liked, and the people who liked you back." },
-      { property: "og:title", content: "Liked profiles — Nava" },
-      { property: "og:description", content: "Everyone you liked on Nava." },
+      { property: "og:title", content: "Liked profiles — Navos" },
+      { property: "og:description", content: "Everyone you liked on Navos." },
       { name: "robots", content: "noindex" },
     ],
   }),

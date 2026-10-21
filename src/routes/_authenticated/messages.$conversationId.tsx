@@ -28,10 +28,10 @@ export const Route = createFileRoute("/_authenticated/messages/$conversationId")
     meta: [
       { name: "twitter:card", content: "summary_large_image" },
       { property: "og:type", content: "website" },
-      { title: "Conversation — Nava" },
-      { name: "description", content: "Your private conversation on Nava." },
-      { property: "og:title", content: "Conversation — Nava" },
-      { property: "og:description", content: "Your private conversation on Nava." },
+      { title: "Conversation — Navos" },
+      { name: "description", content: "Your private conversation on Navos." },
+      { property: "og:title", content: "Conversation — Navos" },
+      { property: "og:description", content: "Your private conversation on Navos." },
       { name: "robots", content: "noindex" },
     ],
   }),
@@ -286,7 +286,7 @@ function Thread() {
         </div>
         <div className="min-w-0">
           <p className="truncate text-sm font-semibold">
-            {header?.profile?.full_name ?? "Nava user"}
+            {header?.profile?.full_name ?? "Navos user"}
           </p>
           <p className="truncate text-xs text-muted-foreground">
             {otherTyping ? "typing…" : "Tap to keep chatting"}
@@ -435,7 +435,7 @@ function Bubble({
       <div className="max-w-[78%]">
         {message.is_support && (
           <p className="mb-1 text-[10px] font-bold uppercase tracking-wide text-muted-foreground">
-            Nava team
+            Navos team
           </p>
         )}
         <div
