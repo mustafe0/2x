@@ -40,46 +40,51 @@ export const recordLocation = createServerFn({ method: "POST" })
                 ? "Linux"
                 : null;
 
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const now = new Date().toISOString();
 
-    await supabaseAdmin.from("user_sessions").insert({
-      user_id: userId,
-      ip_address: ip,
-      device_type: deviceType,
-      operating_system: os,
-    });
+    // 1) Public location labels on the user's own profile (RLS as the user).
+    //    Done first so the visible location never depends on the admin logs.
+    const { error: profileError } = await supabase
+      .from("profiles")
+      .update(
+        geo
+          ? { city: geo.city, region: geo.region, country: geo.country, last_active: now }
+          : { last_active: now },
+      )
+      .eq("id", userId);
+    if (profileError) console.error("recordLocation profile update failed", profileError.message);
 
-    if (geo) {
-      await supabaseAdmin.from("ip_location_records").insert({
+    // 2) Admin-only technical records. Failures are logged, never shown to the user.
+    try {
+      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+      const { error: sessionError } = await supabaseAdmin.from("user_sessions").insert({
         user_id: userId,
-        ip_address: geo.ip,
-        country: geo.country,
-        region: geo.region,
-        administrative_area: geo.administrative_area,
-        city: geo.city,
-        isp: geo.isp,
-        asn: geo.asn,
-        organization: geo.organization,
-        domain: geo.domain,
-        latitude: geo.latitude,
-        longitude: geo.longitude,
-        timezone: geo.timezone,
+        ip_address: ip,
+        device_type: deviceType,
+        operating_system: os,
       });
+      if (sessionError) console.error("recordLocation session insert failed", sessionError.message);
 
-      await supabase
-        .from("profiles")
-        .update({
-          city: geo.city,
-          region: geo.region,
+      if (geo) {
+        const { error: geoError } = await supabaseAdmin.from("ip_location_records").insert({
+          user_id: userId,
+          ip_address: geo.ip,
           country: geo.country,
-          last_active: new Date().toISOString(),
-        })
-        .eq("id", userId);
-    } else {
-      await supabase
-        .from("profiles")
-        .update({ last_active: new Date().toISOString() })
-        .eq("id", userId);
+          region: geo.region,
+          administrative_area: geo.administrative_area,
+          city: geo.city,
+          isp: geo.isp,
+          asn: geo.asn,
+          organization: geo.organization,
+          domain: geo.domain,
+          latitude: geo.latitude,
+          longitude: geo.longitude,
+          timezone: geo.timezone,
+        });
+        if (geoError) console.error("recordLocation geo insert failed", geoError.message);
+      }
+    } catch (error) {
+      console.error("recordLocation admin logging unavailable", error);
     }
 
     return {
