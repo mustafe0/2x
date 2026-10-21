@@ -20,8 +20,8 @@ export function Logo({
     <img
       src={LOGO_SRC}
       alt="Navos"
-      width={512}
-      height={512}
+      width={1692}
+      height={1123}
       className={cn(sizeMap[size], "shrink-0 object-contain", className)}
     />
   );
