@@ -1,5 +1,5 @@
-// Official supplied Nava logo, served locally on every hosting target.
-const LOGO_SRC = "/nava-logo.webp";
+// Official supplied Navos logo, served locally on every hosting target.
+const LOGO_SRC = "/navos-logo.webp";
 import { cn } from "@/lib/utils";
 
 const sizeMap = {
@@ -19,9 +19,9 @@ export function Logo({
   return (
     <img
       src={LOGO_SRC}
-      alt="Nava"
-      width={512}
-      height={512}
+      alt="Navos"
+      width={1692}
+      height={1123}
       className={cn(sizeMap[size], "shrink-0 object-contain", className)}
     />
   );

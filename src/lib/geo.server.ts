@@ -13,7 +13,7 @@ export type Geo = {
   timezone: string | null;
 };
 
-const UA = "Mozilla/5.0 (compatible; NavaApp/1.0)";
+const UA = "Mozilla/5.0 (compatible; NavosApp/1.0)";
 
 const num = (v: unknown) => {
   const n = typeof v === "string" ? Number.parseFloat(v) : v;

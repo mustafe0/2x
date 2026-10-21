@@ -20,10 +20,10 @@ export const Route = createFileRoute("/_authenticated/home")({
     meta: [
       { name: "twitter:card", content: "summary_large_image" },
       { property: "og:type", content: "website" },
-      { title: "Discover people — Nava" },
-      { name: "description", content: "Browse people near you and start a conversation on Nava." },
-      { property: "og:title", content: "Discover people — Nava" },
-      { property: "og:description", content: "Browse people near you on Nava." },
+      { title: "Discover people — Navos" },
+      { name: "description", content: "Browse people near you and start a conversation on Navos." },
+      { property: "og:title", content: "Discover people — Navos" },
+      { property: "og:description", content: "Browse people near you on Navos." },
       { name: "robots", content: "noindex" },
     ],
   }),
@@ -153,7 +153,7 @@ function HomePage() {
         ) : (
           <EmptyState
             title="No people nearby yet."
-            body="Check back soon — new people join Nava every day."
+            body="Check back soon — new people join Navos every day."
           />
         )}
       </div>

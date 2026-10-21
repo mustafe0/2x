@@ -15,10 +15,10 @@ export const Route = createFileRoute("/_authenticated/messages/")({
     meta: [
       { name: "twitter:card", content: "summary_large_image" },
       { property: "og:type", content: "website" },
-      { title: "Messages — Nava" },
-      { name: "description", content: "Your private Nava conversations." },
-      { property: "og:title", content: "Messages — Nava" },
-      { property: "og:description", content: "Your private Nava conversations." },
+      { title: "Messages — Navos" },
+      { name: "description", content: "Your private Navos conversations." },
+      { property: "og:title", content: "Messages — Navos" },
+      { property: "og:description", content: "Your private Navos conversations." },
       { name: "robots", content: "noindex" },
     ],
   }),
@@ -183,7 +183,7 @@ function ConversationRow({ row, delay }: { row: Row; delay: number }) {
         </div>
         <div className="min-w-0">
           <p className="truncate text-[15px] font-semibold">
-            {row.isSupport ? "Nava Support" : (row.other?.full_name ?? "Nava user")}
+            {row.isSupport ? "Navos Support" : (row.other?.full_name ?? "Navos user")}
           </p>
           <p className={`mt-0.5 truncate text-sm ${row.unread ? "font-semibold text-foreground" : "text-muted-foreground"}`}>
             {row.preview}

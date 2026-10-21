@@ -17,10 +17,10 @@ export const Route = createFileRoute("/onboarding")({
     meta: [
       { name: "twitter:card", content: "summary_large_image" },
       { property: "og:type", content: "website" },
-      { title: "Set up your Nava profile" },
+      { title: "Set up your Navos profile" },
       { name: "description", content: "Add your photos, take a verification photo and tell people about yourself." },
-      { property: "og:title", content: "Set up your Nava profile" },
-      { property: "og:description", content: "Add photos and complete your Nava profile." },
+      { property: "og:title", content: "Set up your Navos profile" },
+      { property: "og:description", content: "Add photos and complete your Navos profile." },
       { name: "robots", content: "noindex" },
     ],
   }),
@@ -112,7 +112,7 @@ function Onboarding() {
       return;
     }
     if (!isAdult(dob)) {
-      toast.error("You must be 18 or older to use Nava.");
+      toast.error("You must be 18 or older to use Navos.");
       return;
     }
     setBusy(true);

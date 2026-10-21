@@ -114,7 +114,7 @@ function AccountBlocked({ status, reason }: { status: string; reason: string | n
         </h1>
         <p className="mt-3 text-sm text-muted-foreground">
           {status === "banned"
-            ? "Your account no longer has access to Nava."
+            ? "Your account no longer has access to Navos."
             : reason || "A moderator has temporarily paused your account."}
         </p>
         <Button
